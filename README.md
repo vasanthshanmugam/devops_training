@@ -1,1 +1,1 @@
-# devops_training
+#DevSecOps Training
