@@ -1,2 +1,3 @@
-#DevSecOps Training
-'n Week 1:Git and GPG signed commits
+# DevSecOps Training
+
+## Week 1: Git and GPG signed commits
