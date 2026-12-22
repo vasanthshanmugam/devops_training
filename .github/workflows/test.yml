@@ -1,0 +1,39 @@
+name: Test_Workflow
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+    contents: read
+
+concurrency:
+    group:  ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+  report:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Describe this runner
+        shell: bash
+        run: |
+          echo "Runner: $RUNNER_NAME, OS: $RUNNER_OS" > report-${{ matrix.os }}.txt
+          echo "Commit: $GITHUB_SHA" >> report-${{ matrix.os }}.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.os }}
+          path: report-${{ matrix.os }}.txt
+  summary:
+    needs: report
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+           merge-multiple: true
+      - run: cat report-*.txt
