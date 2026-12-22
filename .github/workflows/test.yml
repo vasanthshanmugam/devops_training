@@ -36,4 +36,4 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
            merge-multiple: true
-      - run: cat report-*.txt/upload-arti
+      - run: cat report-*.txt
