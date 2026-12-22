@@ -29,11 +29,11 @@ jobs:
         with:
           name: report-${{ matrix.os }}
           path: report-${{ matrix.os }}.txt
-summary:
-  needs: report
-  runs-on: ubuntu-latest
-  steps:
-    - uses: actions/download-artifact@v8
-      with:
-        merge-multiple: true
-    - run: cat report-*.txt
+  summary:
+    needs: report
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+           merge-multiple: true
+      - run: cat report-*.txt
