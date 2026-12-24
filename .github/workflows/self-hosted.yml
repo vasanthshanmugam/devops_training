@@ -1,0 +1,30 @@
+name: Self_Hosted_Runner
+
+# Manual start only. This repo is public, so don't add pull_request here:
+# it would let code from a pull request run on the runner PC.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hello:
+    # The runner must have all three labels to pick up this job.
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Describe this runner
+        run: |
+          Write-Host "Runner:     $env:RUNNER_NAME"
+          Write-Host "OS:         $env:RUNNER_OS $env:RUNNER_ARCH"
+          Write-Host "PowerShell: $($PSVersionTable.PSVersion)"
+          Write-Host "Commit:     $env:GITHUB_SHA"
+
+      - name: List the checked-out files
+        run: Get-ChildItem -Name
